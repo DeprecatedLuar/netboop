@@ -29,10 +29,6 @@ func SetLog(enabled bool) {
 	defaultLogger.log = enabled
 }
 
-func IsDebugEnabled() bool {
-	return defaultLogger.debug
-}
-
 func Debug(format string, args ...interface{}) {
 	if defaultLogger.debug {
 		fmt.Fprintf(defaultLogger.output, "[DEBUG] "+format+"\n", args...)

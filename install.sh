@@ -7,10 +7,10 @@ BINARY_NAME="netboop"
 REPO_USER="DeprecatedLuar"
 REPO_NAME="netboop"
 INSTALL_DIR="$HOME/.local/bin"
-BUILD_CMD="go build -ldflags='-s -w' -o netboop ./cmd"
+BUILD_CMD="go build -ldflags='-s -w' -o netboop ./cmd/netboop"
 
 MSG_FINAL="Big hug from Luar"
-NEXT_STEPS="Errm... Try running: akeyshually --help|Config will be auto-generated in ~/.config/akeyshually/ on first run|Actually... add your user to the input group: sudo usermod -aG input \$USER"
+NEXT_STEPS="Try running: netboop --help|No sudo needed"
 ASCII_ART=''
 
 # ===== END CONFIGURATION =====

@@ -17,18 +17,13 @@ const (
 	Purple     = "\033[35m"
 )
 
-type ScanQuality int
-
-const (
-	QualityComplete ScanQuality = iota
-	QualityIncomplete
-)
-
+// DeviceOutput is one row of the device listing. Cached marks a neighbour the
+// kernel has not recently re-verified, which is drawn dimmer.
 type DeviceOutput struct {
 	IP          string
 	Hostname    string
 	OpenPorts   []int
-	Quality     ScanQuality
+	Cached      bool
 	IsGateway   bool
 	IsLocalHost bool
 }
@@ -46,7 +41,7 @@ func PrintDevice(d DeviceOutput) {
 		ipColor = Blue
 		hostnameColor = Blue
 		portsColor = Blue
-	} else if d.Quality == QualityIncomplete {
+	} else if d.Cached {
 		hostnameColor = DarkPurple
 	}
 
@@ -57,10 +52,10 @@ func PrintDevice(d DeviceOutput) {
 
 	isVendor := len(displayName) > 0 && displayName[0] == '('
 	if isVendor && !d.IsGateway && !d.IsLocalHost {
-		if d.Quality == QualityComplete {
-			hostnameColor = Cyan
-		} else {
+		if d.Cached {
 			hostnameColor = DarkPurple
+		} else {
+			hostnameColor = Cyan
 		}
 	}
 
@@ -75,28 +70,6 @@ func PrintDevice(d DeviceOutput) {
 			ipColor, d.IP, Reset,
 			hostnameColor, displayName, Reset)
 	}
-}
-
-func PrintHeader(message string) {
-	fmt.Println(message)
-}
-
-func PrintGateway(ip, hostname string) {
-	if hostname != "" {
-		fmt.Printf("Gateway: %s%s%s (%s)\n", Yellow, ip, Reset, hostname)
-	} else {
-		fmt.Printf("Gateway: %s%s%s\n", Yellow, ip, Reset)
-	}
-	fmt.Println()
-}
-
-func PrintSummary(count int, duration float64) {
-	fmt.Println()
-	fmt.Printf("Done in %.1fs\n", duration)
-}
-
-func Colorize(text, color string) string {
-	return color + text + Reset
 }
 
 func StartBooping(stop chan struct{}) {
